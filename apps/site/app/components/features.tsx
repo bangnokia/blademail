@@ -1,59 +1,35 @@
+import { useState } from 'react';
+
+const examples = {
+  Laravel: 'MAIL_MAILER=smtp\nMAIL_HOST=127.0.0.1\nMAIL_PORT=1025\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null',
+  Nodemailer: `const smtp = nodemailer.createTransport({\n  host: '127.0.0.1',\n  port: 1025,\n  secure: false,\n});`,
+  Django: `EMAIL_BACKEND = (\n    'django.core.mail.backends.smtp.EmailBackend'\n)\nEMAIL_HOST = '127.0.0.1'\nEMAIL_PORT = 1025\nEMAIL_USE_TLS = False`,
+};
+
 export default function Features() {
-  return (
-    <section className="border-y border-[var(--color-border)] bg-[var(--color-code-bg)] py-20">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-16">
-          <h2 className="font-mono text-3xl font-bold tracking-tight text-[var(--color-text)]">
-            <span className="text-[var(--color-accent)]">&gt;</span> System Capabilities
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-[var(--color-text-dim)]">
-            Full control over your email testing infrastructure. No external dependencies.
-          </p>
-        </div>
-
-        <div className="grid gap-px bg-[var(--color-border)] sm:grid-cols-2 lg:grid-cols-3">
-          <FeatureCard
-            command="catch_all()"
-            title="Unlimited Inbox"
-            description="Catches every single email sent from your local apps. No limits, no missing messages."
-          />
-          <FeatureCard
-            command="render_preview()"
-            title="Pixel Perfect"
-            description="Preview HTML emails exactly as they appear in modern email clients."
-          />
-          <FeatureCard
-            command="spam_check --deep"
-            title="Spam Analysis"
-            description="Integrated SpamAssassin report. Know if you're blacklisted before you deploy."
-          />
-          <FeatureCard
-            command="link_validator()"
-            title="Dead Link Checker"
-            description="Automatically validates every link in your emails. Never send a 404 again."
-          />
-          <FeatureCard
-            command="offline_mode = true"
-            title="100% Offline"
-            description="Works without internet. Your data never leaves your machine."
-          />
-          <FeatureCard
-            command="dark_mode --force"
-            title="Dark Mode"
-            description="Because you're a developer and light mode hurts."
-          />
-        </div>
+  const [stack, setStack] = useState<keyof typeof examples>('Laravel');
+  const [status, setStatus] = useState('Copy');
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(examples[stack]);
+      setStatus('Copied!');
+    } catch { setStatus('Select text to copy'); }
+  }
+  return <section id="workflow" className="wrap section">
+    <div className="split">
+      <div><span className="label">02 / Setup</span><h2>Send your first<br />test email.</h2>
+        <p>Open Blade Mail. Replace the SMTP settings in your local development environment, restart your app, then trigger a password reset.</p>
       </div>
-    </section>
-  );
-}
-
-function FeatureCard({ command, title, description }: { command: string, title: string, description: string }) {
-  return (
-    <div className="group relative bg-[var(--color-bg)] p-8 transition hover:bg-[var(--color-code-bg)]">
-      <div className="font-mono text-xs text-[var(--color-accent)] mb-4">{command}</div>
-      <h3 className="text-xl font-bold text-[var(--color-text)] mb-3">{title}</h3>
-      <p className="text-[var(--color-text-dim)] leading-relaxed">{description}</p>
+      <div className="snippet">
+        <div>{(Object.keys(examples) as (keyof typeof examples)[]).map(name => <button key={name} aria-pressed={name === stack} onClick={() => { setStack(name); setStatus('Copy'); }}>{name}</button>)}</div>
+        <pre>{examples[stack]}</pre>
+        <button onClick={copy} aria-live="polite">{status}</button>
+      </div>
     </div>
-  );
+    <div className="steps">
+      <article><span className="label">01 — Capture</span><h3>Separate your projects</h3><p>Set the X-Blade-Project header to filter messages from different apps in one local inbox.</p></article>
+      <article><span className="label">02 — Preview</span><h3>Check the small screen</h3><p>Compare desktop and mobile layouts side by side. Adjust the width to find where a line breaks.</p></article>
+      <article><span className="label">03 — Inspect</span><h3>Follow the sign-in flow</h3><p>Copy a verification code or open a magic link. Inspect raw source, headers and attachments when something looks wrong.</p></article>
+    </div>
+  </section>;
 }

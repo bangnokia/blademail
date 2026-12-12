@@ -4,9 +4,9 @@ import Footer from "./components/footer";
 import "./tailwind.css";
 
 export const meta: MetaFunction = () => {
-    const description = "Blade mail is a lightweight and blazingly fast desktop app for emails testing locally, Never send your test emails to client";
-    const title = "Blade Mail - Desktop App for Testing Emails locally"
-    const image = "https://blademail.app/images/og_image.png";
+    const description = "Catch development emails in a local SMTP inbox. Compare mobile and desktop layouts, inspect headers and copy verification codes on macOS, Windows and Linux.";
+    const title = "Blade Mail — Local email testing for developers"
+    const image = "https://blademail.app/images/inbox.webp";
 
     return [
         { title: title },

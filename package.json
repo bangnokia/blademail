@@ -7,6 +7,7 @@
     "dev:site": "pnpm --filter @blademail/site dev",
     "build": "pnpm -r run build",
     "build:site": "pnpm --filter @blademail/site build",
+    "deploy:site": "pnpm build:site && pnpm --filter @blademail/site exec wrangler pages deploy build/client --project-name blademail-site --branch main",
     "build:desktop": "pnpm --filter @blademail/desktop build",
     "test": "pnpm --filter @blademail/desktop test"
   }
