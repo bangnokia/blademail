@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - mygo-runtime@1.0.0-beta.11

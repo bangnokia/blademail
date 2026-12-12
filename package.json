@@ -1,35 +1,13 @@
 {
-  "name": "vite-project",
+  "name": "blademail",
   "private": true,
-  "version": "1.1.0",
-  "type": "module",
+  "packageManager": "pnpm@12.14.0",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@tauri-apps/plugin-fs": "~2.2.0",
-    "@tauri-apps/plugin-http": "~2.2.0",
-    "@tauri-apps/plugin-shell": "~2.2.0",
-    "@tauri-apps/plugin-store": "~2.2.0",
-    "@tauri-apps/plugin-updater": "~2.3.0",
-    "nanoid": "^5.0.9",
-    "pinia": "^2.3.0",
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/forms": "^0.5.9",
-    "@tauri-apps/api": "^2.1.1",
-    "@tauri-apps/cli": "^2.1.0",
-    "@vitejs/plugin-vue": "^5.2.1",
-    "autoprefixer": "^10.4.20",
-    "dayjs": "^1.11.13",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.2",
-    "vite": "^6.0.6",
-    "vue-tsc": "^2.2.0"
+    "dev": "pnpm --filter @blademail/desktop dev",
+    "dev:site": "pnpm --filter @blademail/site dev",
+    "build": "pnpm -r run build",
+    "build:site": "pnpm --filter @blademail/site build",
+    "build:desktop": "pnpm --filter @blademail/desktop build",
+    "test": "pnpm --filter @blademail/desktop test"
   }
 }

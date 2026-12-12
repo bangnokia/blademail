@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #f8fafc;
+    --color-text: #111827;
+    --color-text-dim: #6b7280;
+    --color-border: #d1d5db;
+    --color-accent: #0f766e;
+    --color-code-bg: #f1f5f9;
+    --color-white: #111827;
+    --color-forge: #0f766e;
+    --color-sand-light-7: #1f2937;
+    --color-sand-light-10: #4b5563;
+    --color-sand-dark-5: #ffffff;
+    --color-sand-dark-11: #6b7280;
+  }
+
+  html,
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Instrument Sans", sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-mono {
+    font-family: "Geist Mono", monospace;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: white;
+  }
+}
+
+@layer components {
+  .terminal-card {
+    @apply border border-[var(--color-border)] bg-[var(--color-code-bg)] rounded-sm;
+  }
+
+  .terminal-header {
+    @apply border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2;
+  }
+
+  .dot {
+    @apply w-3 h-3 rounded-full;
+  }
+}

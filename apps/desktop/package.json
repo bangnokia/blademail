@@ -1,0 +1,40 @@
+{
+  "name": "@blademail/desktop",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "go tool mygo dev",
+    "build": "go tool mygo build",
+    "build:web": "vue-tsc && vite build",
+    "generate": "go tool mygo generate",
+    "test": "go test ./...",
+    "test:ui": "node ui-smoke.cjs",
+    "seed": "node send-test-emails.js"
+  },
+  "dependencies": {
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "@tanstack/vue-virtual": "^3.13.60",
+    "lucide-vue-next": "0.468.0",
+    "mygo-runtime": "1.0.0-beta.11",
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "dayjs": "^1.11.13",
+    "nodemailer": "^8.0.0",
+    "playwright-core": "1.66.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vue-tsc": "^2.2.0"
+  }
+}

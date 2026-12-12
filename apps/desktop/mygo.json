@@ -1,0 +1,13 @@
+{
+  "name": "Blade Mail",
+  "slug": "blademail",
+  "identifier": "com.blademail.app",
+  "version": "2.0.0",
+  "icon": "app-icon.png",
+  "devUrl": "http://localhost:4001",
+  "devCommand": "pnpm exec vite --strictPort",
+  "buildCommand": "pnpm run build:web",
+  "frontendDist": "dist",
+  "out": "build",
+  "bindings": "src/mygo.ts"
+}
